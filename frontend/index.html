@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Task Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Smart Task Analyzer</h1>
+    <p>Score and prioritize your tasks intelligently.</p>
+  </header>
+
+  <main>
+    <section class="input-section">
+      <h2>Add Task</h2>
+      <form id="task-form">
+        <input type="text" id="title" placeholder="Title" required />
+        <input type="date" id="due_date" />
+        <input type="number" id="hours" placeholder="Estimated hours" min="0" step="0.5" />
+        <input type="number" id="importance" placeholder="Importance (1-10)" min="1" max="10" />
+        <input type="text" id="dependencies" placeholder="Dependencies (IDs, comma separated)" />
+        <button type="submit">Add Task</button>
+      </form>
+
+      <h3>Or paste JSON</h3>
+      <textarea id="json-input" rows="5"
+        placeholder='[{"title": "Fix bug", "due_date": "2025-11-30", "estimated_hours": 3, "importance": 8, "dependencies": []}]'></textarea>
+      <button id="load-json">Load JSON</button>
+
+      <div class="strategy">
+        <label for="strategy-select">Sorting strategy:</label>
+        <select id="strategy-select">
+          <option value="smart">Smart Balance</option>
+          <option value="fastest">Fastest Wins</option>
+          <option value="impact">High Impact</option>
+          <option value="deadline">Deadline Driven</option>
+        </select>
+      </div>
+
+      <button id="analyze-btn">Analyze Tasks</button>
+      <p id="status"></p>
+    </section>
+
+    <section class="output-section">
+      <h2>Analyzed Tasks</h2>
+      <div id="tasks-container"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
